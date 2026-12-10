@@ -15,6 +15,8 @@ Recebe conversões do RD Station Marketing e cria ou atualiza contatos e oportun
 
 | Rota / `event_identifier` | Produto | Tags |
 |---|---|---|
+| `tempo-med` (automação do RD da Tempo Med) | Tempo Med | `RD`, `Tempo Med` |
+| `tempo-med-ameg` (automação do RD da AMEG) | Tempo Med | `RD`, `Tempo Med`, `RD AMEG` |
 | `ameg-geral` | AMEG | `RD`, `AMEG` |
 | Curso reconhecido pelo nome da conversão | Nome do curso | curso, modalidade |
 

@@ -10,6 +10,13 @@ describe("rotas da AMEG", () => {
     });
   });
 
+  it.each([
+    ["tempo-med", ["RD", "Tempo Med"]],
+    ["tempo-med-ameg", ["RD", "Tempo Med", "RD AMEG"]],
+  ])("automação %s manda o lead para o Tempo Med", (event, tags) => {
+    expect(routeForEvent(event)).toMatchObject({ product: "Tempo Med", source: "RD Station", tags });
+  });
+
   it("conversão não reconhecida vai para a rota ameg-geral (nenhum lead se perde)", () => {
     expect(findRoute("[FORM] - Formulário desconhecido")).toBeUndefined();
     expect(routeForEvent("[FORM] - Formulário desconhecido")).toMatchObject({

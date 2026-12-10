@@ -60,6 +60,16 @@ function normalize(value: string): string {
   return value.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-zA-Z0-9]+/g, " ").trim().toLowerCase();
 }
 
+function tempoMedRoute(tags: string[]): ProductRoute {
+  return {
+    product: "Tempo Med",
+    source: "RD Station",
+    pipelineName,
+    ...(stageName ? { stageName } : {}),
+    tags,
+  };
+}
+
 export const productRoutes: Record<string, ProductRoute> = {
   [defaultRouteKey]: {
     product: "AMEG",
@@ -68,6 +78,10 @@ export const productRoutes: Record<string, ProductRoute> = {
     ...(stageName ? { stageName } : {}),
     tags: ["RD", "AMEG"],
   },
+  // Automações do RD que mandam tudo para o funil Tempo Med (10/12/2026, pedido do Rodrigo).
+  // Uma rota por conta do RD, para saber pela tag de onde veio o lead.
+  "tempo-med": tempoMedRoute(["RD", "Tempo Med"]),
+  "tempo-med-ameg": tempoMedRoute(["RD", "Tempo Med", "RD AMEG"]),
   // TODO AMEG: rotas fixas por LP, se precisar (/api/webhooks/rd/<rota>/<segredo>), ex.:
   // "lp-pos-exemplo": lpRoute("Pós Exemplo"),
 };
