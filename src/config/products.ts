@@ -76,12 +76,12 @@ export const productRoutes: Record<string, ProductRoute> = {
     source: "RD Station",
     pipelineName,
     ...(stageName ? { stageName } : {}),
-    tags: ["RD", "AMEG"],
+    tags: ["AMEG"],
   },
   // Automações do RD que mandam tudo para o funil Tempo Med (10/12/2026, pedido do Rodrigo).
-  // Uma rota por conta do RD, para saber pela tag de onde veio o lead.
-  "tempo-med": tempoMedRoute(["RD", "Tempo Med"]),
-  "tempo-med-ameg": tempoMedRoute(["RD", "Tempo Med", "RD AMEG"]),
+  // Uma rota por conta do RD, para saber pela tag de onde veio o lead (sem a tag "RD", pedido de 10/12/2026).
+  "tempo-med": tempoMedRoute(["Tempo Med"]),
+  "tempo-med-ameg": tempoMedRoute(["Tempo Med", "RD AMEG"]),
   // TODO AMEG: rotas fixas por LP, se precisar (/api/webhooks/rd/<rota>/<segredo>), ex.:
   // "lp-pos-exemplo": lpRoute("Pós Exemplo"),
 };

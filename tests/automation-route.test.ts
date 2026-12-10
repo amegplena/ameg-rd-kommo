@@ -6,13 +6,13 @@ describe("rotas da AMEG", () => {
     expect(routeForEvent("ameg-geral")).toMatchObject({
       product: "AMEG",
       source: "RD Station",
-      tags: ["RD", "AMEG"],
+      tags: ["AMEG"],
     });
   });
 
   it.each([
-    ["tempo-med", ["RD", "Tempo Med"]],
-    ["tempo-med-ameg", ["RD", "Tempo Med", "RD AMEG"]],
+    ["tempo-med", ["Tempo Med"]],
+    ["tempo-med-ameg", ["Tempo Med", "RD AMEG"]],
   ])("automação %s manda o lead para o Tempo Med", (event, tags) => {
     expect(routeForEvent(event)).toMatchObject({ product: "Tempo Med", source: "RD Station", tags });
   });
@@ -22,7 +22,7 @@ describe("rotas da AMEG", () => {
     expect(routeForEvent("[FORM] - Formulário desconhecido")).toMatchObject({
       product: "AMEG",
       source: "RD Station",
-      tags: ["RD", "AMEG"],
+      tags: ["AMEG"],
     });
   });
 

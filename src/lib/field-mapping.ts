@@ -5,7 +5,6 @@ const aliases: Record<string, string[]> = {
   product: ["Operadora", "Curso", "Curso de interesse", "Produto", "Produto de interesse"],
   modality: ["Modalidade", "Modalidade de interesse", "Modalidade do curso", "Formato"],
   source: ["Canal de entrada", "Origem da conversão", "Fonte do lead"],
-  rdOrigin: ["Origem RD", "Origem de marketing"],
   event: ["Evento RD", "Converteu no evento", "Identificador do evento"],
   eventId: ["ID da Conversão", "ID da Conversão RD"],
   eventDate: ["Data da conversão", "Data da última conversão"],
@@ -39,7 +38,6 @@ export type SemanticLeadData = {
   product: unknown;
   modality?: unknown;
   source: unknown;
-  rdOrigin?: unknown;
   event: unknown;
   eventId?: unknown;
   eventDate?: unknown;

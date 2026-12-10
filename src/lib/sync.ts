@@ -38,7 +38,6 @@ export async function syncConversion(conversion: ParsedRdConversion) {
     if (missing.length) distributionWarnings.push(`Vendedor não encontrado na Kommo: ${missing.join(", ")}`);
   }
 
-  const origin = readableOrigin(conversion.origin);
   const utms = originFields(conversion.origin);
   const idFromCustomFields = findCustomValue(conversion.customFields, ["id da conversao", "conversion id", "id conversao"]);
   const contactMapped = emptyFieldMapping();
@@ -47,7 +46,6 @@ export async function syncConversion(conversion: ParsedRdConversion) {
     product: route.product,
     modality: route.modality,
     source: route.source,
-    rdOrigin: origin,
     event: conversion.conversionName ?? conversion.eventIdentifier,
     eventId: idFromCustomFields,
     eventDate: conversion.eventTimestamp,
@@ -119,18 +117,6 @@ export async function syncConversion(conversion: ParsedRdConversion) {
     mappedCompanyFields: companyMapped.mappedFields,
     warnings: [...mapped.warnings, ...contactMapped.warnings, ...companyMapped.warnings],
   };
-}
-
-function readableOrigin(origin: unknown): string | undefined {
-  if (!origin) return undefined;
-  if (typeof origin === "string") return origin;
-  if (typeof origin === "object") {
-    const values = Object.entries(origin as Record<string, unknown>)
-      .filter(([, value]) => value !== null && value !== "")
-      .map(([key, value]) => `${key}: ${String(value)}`);
-    return values.join(" | ") || undefined;
-  }
-  return String(origin);
 }
 
 function originFields(origin: unknown) {
