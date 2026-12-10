@@ -48,7 +48,7 @@ export async function syncConversion(conversion: ParsedRdConversion) {
     modality: route.modality,
     source: route.source,
     rdOrigin: origin,
-    event: conversion.eventIdentifier,
+    event: conversion.conversionName ?? conversion.eventIdentifier,
     eventId: idFromCustomFields,
     eventDate: conversion.eventTimestamp,
     rdUuid: conversion.rdContactUuid,

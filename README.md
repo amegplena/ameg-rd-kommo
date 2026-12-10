@@ -36,7 +36,11 @@ Página: planosdesaudecwb.com.br/operadoras/tempo-med. O robô pergunta nome, e-
 |---|---|
 | Pessoa Fisica ou Juridica | Pessoa Física ou Jurídica (lista) |
 | Quantas vidas | Quantas vidas (texto) |
-| — (rota) | Operadora, Evento RD, Origem RD, Data da conversão, UTMs |
+| Número de Vidas (RD AMEG) | Quantas vidas |
+| Cobertura Desejada | Cobertura Desejada (lista: Regional, Nacional, Apenas Hospitalar, Completo) |
+| Plano de Interesse, CNPJ, CPF, Número de Colaboradores, Assunto, Mensagem | campos de mesmo nome |
+| Sobrenome (cf_sobrenome) | junta ao nome do contato |
+| — (rota) | Operadora, Evento RD (nome real da conversão), Origem RD, Data da conversão, UTMs |
 
 ## Comportamento
 

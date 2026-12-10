@@ -84,3 +84,13 @@ describe("payload do RD", () => {
     expect(parsed.state).toBe("PR");
   });
 });
+
+describe("nome com sobrenome do formulário", () => {
+  it("junta cf_sobrenome ao nome", async () => {
+    const { fullName } = await import("../src/lib/rd");
+    expect(fullName("Ana", "Souza")).toBe("Ana Souza");
+    expect(fullName("Ana Souza", "Souza")).toBe("Ana Souza");
+    expect(fullName("Ana", undefined)).toBe("Ana");
+    expect(fullName("", "")).toBe("Contato RD");
+  });
+});

@@ -24,6 +24,8 @@ export type ParsedRdConversion = {
   tags: string[];
   customFields: Record<string, unknown>;
   rawKeys: string[];
+  // Nome real da conversão no RD, quando a rota da automação é que define o destino.
+  conversionName?: string;
 };
 
 const standardContactKeys = new Set([
@@ -59,7 +61,7 @@ export function parseRdWebhook(body: unknown): ParsedRdConversion {
     eventIdentifier,
     eventTimestamp: String(payload.event_timestamp ?? payload.timestamp ?? "") || undefined,
     rdContactUuid: String(contact.uuid ?? "") || undefined,
-    name: String(contact.name ?? contact.nome ?? "Contato RD").trim() || "Contato RD",
+    name: fullName(contact.name ?? contact.nome, contact.cf_sobrenome ?? contact.sobrenome),
     email: normalizeEmail(contact.email),
     phone: normalizeBrazilPhone(contact.mobile_phone ?? contact.personal_phone ?? contact.phone ?? contact.telefone ?? contact.celular),
     company: companyName(contact.company ?? contact.company_name ?? contact.empresa ?? contact.Empresa),
@@ -69,6 +71,7 @@ export function parseRdWebhook(body: unknown): ParsedRdConversion {
     tags: Array.isArray(contact.tags) ? contact.tags.map((tag) => String(tag)) : [],
     customFields,
     rawKeys: Object.keys(contact).sort(),
+    conversionName: textValue(payload.conversion_identifier),
   };
 }
 
@@ -131,4 +134,12 @@ function legacyOrigin(contact: Record<string, unknown>): unknown {
   if (!conversion || typeof conversion !== "object" || Array.isArray(conversion)) return undefined;
   const data = conversion as Record<string, unknown>;
   return data.conversion_origin ?? data.source;
+}
+
+// Junta o sobrenome do formulário (cf_sobrenome) ao nome, se ainda não estiver nele.
+export function fullName(name: unknown, lastName: unknown): string {
+  const first = String(name ?? "").trim().replace(/\s+/g, " ");
+  const last = String(lastName ?? "").trim().replace(/\s+/g, " ");
+  const joined = last && !first.toLowerCase().endsWith(last.toLowerCase()) ? `${first} ${last}`.trim() : first;
+  return joined || "Contato RD";
 }

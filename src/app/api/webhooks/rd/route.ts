@@ -50,6 +50,7 @@ export async function handleRdWebhook(
         entity_type: "CONTACT",
         // O curso vem da conversão quando ela é conhecida; senão, da rota da URL.
         event_identifier: conversionName && findRoute(conversionName) ? conversionName : automationRoute,
+        conversion_identifier: conversionName,
         event_timestamp: new Date().toISOString(),
         contact,
       };
