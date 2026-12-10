@@ -30,14 +30,13 @@ Saúde: `GET /api/health`.
 
 ## Robô da Leadster (Tempo Med)
 
-Página: planosdesaudecwb.com.br/operadoras/tempo-med. O robô pergunta nome, e-mail, telefone, "Pessoa Física ou Jurídica" e "Quantas vidas" e manda para o RD.
+Página: planosdesaudecwb.com.br/operadoras/tempo-med. No RD da AMEG entram como as conversões "Conversão Chatbot - Tempo Med" (robô) e "Formulário Tempo Med" (formulário do site: nome, telefone e e-mail). A automação "Integração Kommo - Tempo Med" do RD da AMEG envia as duas para `/api/webhooks/rd/tempo-med-ameg/SEGREDO`. O robô pergunta nome, e-mail, telefone, "Pessoa Física ou Jurídica" e "Quantas vidas" e manda para o RD.
 
 | Pergunta do robô | Campo na Kommo (oportunidade, grupo Principal) |
 |---|---|
 | Pessoa Fisica ou Juridica | Pessoa Física ou Jurídica (lista) |
 | Quantas vidas | Quantas vidas (texto) |
 | Número de Vidas (RD AMEG) | Quantas vidas |
-| Cobertura Desejada | Cobertura Desejada (lista: Regional, Nacional, Apenas Hospitalar, Completo) |
 | Plano de Interesse, CNPJ, CPF, Número de Colaboradores, Assunto, Mensagem | campos de mesmo nome |
 | Sobrenome (cf_sobrenome) | junta ao nome do contato |
 | — (rota) | Operadora, Evento RD (nome real da conversão), Origem RD, Data da conversão, UTMs |
