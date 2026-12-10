@@ -13,10 +13,10 @@ export type ProductRoute = {
   responsibleUserId?: number;
 };
 
-// Funil padrão da AMEG: "Tempo Med". A etapa é opcional: sem KOMMO_ENTRY_STAGE_NAME,
-// o lead entra na primeira etapa do funil (ignorando "Incoming leads" e as etapas fechadas).
-const pipelineName = process.env.KOMMO_PIPELINE_NAME || "Tempo Med";
-const stageName = process.env.KOMMO_ENTRY_STAGE_NAME?.trim() || undefined;
+// Funil padrão da AMEG: "Funil Tempo Med", etapa "NOVOS LEADS RD" (conferidos na Kommo em 10/12/2026).
+// Se a etapa não existir, o lead entra na primeira etapa do funil (sem "Leads de entrada" nem fechadas).
+const pipelineName = process.env.KOMMO_PIPELINE_NAME || "Funil Tempo Med";
+const stageName = process.env.KOMMO_ENTRY_STAGE_NAME?.trim() || "NOVOS LEADS RD";
 const responsibleUserId = positiveInteger(process.env.KOMMO_RESPONSIBLE_USER_ID || "");
 
 // Rota padrão: qualquer conversão não reconhecida cai aqui, para nenhum lead se perder.

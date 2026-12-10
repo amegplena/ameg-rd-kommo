@@ -53,3 +53,23 @@ describe("mapeamento dos campos da oportunidade", () => {
     expect(result.fields).toEqual([{ field_id: 1, values: [{ value: "Curitiba" }] }]);
   });
 });
+
+describe("robô da Leadster da Tempo Med", () => {
+  const kommoFields = [
+    { id: 1, name: "Operadora", type: "text" },
+    { id: 2, name: "Pessoa Física ou Jurídica", type: "select", enums: [{ id: 11, value: "Pessoa Física" }, { id: 12, value: "Pessoa Jurídica" }] },
+    { id: 3, name: "Quantas vidas", type: "text" },
+  ];
+
+  it.each([
+    ["identificadores do RD", { cf_pessoa_fisica_ou_juridica: "Pessoa Jurídica", cf_quantas_vidas: "3" }],
+    ["rótulos da Leadster", { "Pessoa Fisica ou Juridica": "Pessoa Jurídica", "Quantas vidas": "3" }],
+  ])("mapeia as respostas pelos %s", (_label, custom) => {
+    const result = buildLeadCustomFields(kommoFields, { product: "Tempo Med", source: "RD Station", event: "tempo-med", custom });
+    expect(result.fields).toEqual([
+      { field_id: 1, values: [{ value: "Tempo Med" }] },
+      { field_id: 2, values: [{ value: "Pessoa Jurídica", enum_id: 12 }] },
+      { field_id: 3, values: [{ value: "3" }] },
+    ]);
+  });
+});

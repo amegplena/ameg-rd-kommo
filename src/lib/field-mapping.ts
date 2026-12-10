@@ -2,7 +2,7 @@ import type { KommoCustomField, KommoFieldValue } from "@/lib/kommo-types";
 import { normalizeText } from "@/lib/normalize";
 
 const aliases: Record<string, string[]> = {
-  product: ["Curso", "Curso de interesse", "Produto", "Produto de interesse"],
+  product: ["Operadora", "Curso", "Curso de interesse", "Produto", "Produto de interesse"],
   modality: ["Modalidade", "Modalidade de interesse", "Modalidade do curso", "Formato"],
   source: ["Canal de entrada", "Origem da conversão", "Fonte do lead"],
   rdOrigin: ["Origem RD", "Origem de marketing"],
@@ -20,8 +20,19 @@ const aliases: Record<string, string[]> = {
 // Apelidos quando o nome do campo no RD difere do nome na Kommo.
 // A chave é o nome do campo do RD normalizado (sem "cf_", sem acentos e minúsculo).
 // TODO AMEG: incluir apelidos quando os formulários do RD forem definidos.
+const pfPj = ["Pessoa Física ou Jurídica"];
+const vidas = ["Quantas vidas"];
 const customAliases: Record<string, string[]> = {
   "curso de interesse": ["Curso"],
+  // Robô da Leadster da Tempo Med (10/12/2026): "Pessoa Fisica ou Juridica" e "Quantas vidas".
+  "pessoa fisica ou juridica": pfPj,
+  "pessoa fisica ou juridica leadster": pfPj,
+  "tipo de pessoa": pfPj,
+  "pf ou pj": pfPj,
+  "quantas vidas": vidas,
+  "quantas vidas leadster": vidas,
+  "quantidade de vidas": vidas,
+  "numero de vidas": vidas,
 };
 
 export type SemanticLeadData = {

@@ -6,7 +6,7 @@ Recebe conversões do RD Station Marketing e cria ou atualiza contatos e oportun
 
 - [ ] Subdomínio Kommo (`KOMMO_SUBDOMAIN`).
 - [ ] Token de longa duração (`KOMMO_LONG_LIVED_TOKEN`).
-- [ ] Confirmar o funil (`KOMMO_PIPELINE_NAME`, padrão `Tempo Med`) e, se quiser, a etapa de entrada (`KOMMO_ENTRY_STAGE_NAME`, opcional).
+- [x] Funil `Funil Tempo Med`, etapa `NOVOS LEADS RD` (padrões no código; trocáveis por `KOMMO_PIPELINE_NAME` / `KOMMO_ENTRY_STAGE_NAME`).
 - [ ] Vendedores e divisão dos leads (`KOMMO_DISTRIBUTION`, ex.: `Ana:50,Bruno:50`) ou responsável fixo (`KOMMO_RESPONSIBLE_USER_ID`).
 - [ ] Cursos (nome + palavras-chave + modalidade) em `courseKeywords`, `src/config/products.ts`.
 - [ ] Projeto na Vercel e automações no RD.
@@ -28,12 +28,22 @@ Automação RD (**Enviar Leads para Integração**): `POST /api/webhooks/rd/<rot
 
 Saúde: `GET /api/health`.
 
+## Robô da Leadster (Tempo Med)
+
+Página: planosdesaudecwb.com.br/operadoras/tempo-med. O robô pergunta nome, e-mail, telefone, "Pessoa Física ou Jurídica" e "Quantas vidas" e manda para o RD.
+
+| Pergunta do robô | Campo na Kommo (oportunidade, grupo Principal) |
+|---|---|
+| Pessoa Fisica ou Juridica | Pessoa Física ou Jurídica (lista) |
+| Quantas vidas | Quantas vidas (texto) |
+| — (rota) | Operadora, Evento RD, Origem RD, Data da conversão, UTMs |
+
 ## Comportamento
 
 - O contato é localizado por telefone ou e-mail; telefones brasileiros são normalizados para `+55`. Nome e sobrenome ficam separados no contato.
 - Uma oportunidade aberta do mesmo produto no mesmo funil é atualizada; sem ela, uma nova é criada na etapa de entrada.
 - Curso: palavras-chave no nome da conversão; modalidade (`Presencial`/`EAD`) pelo nome ou fixa por curso.
-- Funil padrão `Tempo Med`. Etapa: pelo nome em `KOMMO_ENTRY_STAGE_NAME`; vazia, o lead entra na primeira etapa do funil por ordem, ignorando "Incoming leads" (etapa de leads de entrada) e as fechadas (ganho 142 / perdido 143).
+- Funil padrão `Funil Tempo Med` (aceita também só `Tempo Med`). Etapa padrão `NOVOS LEADS RD`; se não existir, o lead entra na primeira etapa do funil por ordem, ignorando "Incoming leads" (etapa de leads de entrada) e as fechadas (ganho 142 / perdido 143).
 - Funil, etapa e campos personalizados são localizados pelo nome; campos ausentes geram aviso sem bloquear o lead.
 - UTMs e origem do RD vão para os campos `UTM_*`, `Origem RD`, `Evento RD`, `Curso`, `Modalidade` etc., quando existirem na Kommo.
 - Responsável: com `KOMMO_DISTRIBUTION` vazia (padrão), a integração não define responsável e fica o padrão da Kommo / robôs. Com ela preenchida, os leads são divididos por porcentagem e o mesmo contato fica sempre com a mesma pessoa.

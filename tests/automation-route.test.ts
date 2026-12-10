@@ -26,10 +26,10 @@ describe("rotas da AMEG", () => {
     });
   });
 
-  it("usa o funil Tempo Med e deixa a etapa em aberto sem as variáveis", () => {
+  it("usa o Funil Tempo Med / NOVOS LEADS RD sem as variáveis", () => {
     const route = routeForEvent("ameg-geral");
-    expect(route.pipelineName).toBe(process.env.KOMMO_PIPELINE_NAME || "Tempo Med");
-    expect(route.stageName).toBe(process.env.KOMMO_ENTRY_STAGE_NAME?.trim() || undefined);
+    expect(route.pipelineName).toBe(process.env.KOMMO_PIPELINE_NAME || "Funil Tempo Med");
+    expect(route.stageName).toBe(process.env.KOMMO_ENTRY_STAGE_NAME?.trim() || "NOVOS LEADS RD");
   });
 });
 

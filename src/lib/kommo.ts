@@ -8,11 +8,22 @@ export type Pipeline = { id: number; name: string; _embedded?: { statuses?: Pipe
 // Etapas fechadas da Kommo: 142 = ganho, 143 = perdido.
 const closedStatusIds = new Set([142, 143]);
 
-// Etapa de entrada: pelo nome, se informado; senão a primeira etapa do funil por ordem,
-// ignorando "Incoming leads" (type 1) e as etapas fechadas.
+// Funil pelo nome exato; senão, o único funil cujo nome contém o informado
+// (ex.: "Tempo Med" encontra "Funil Tempo Med").
+export function pickPipeline<T extends { name: string }>(pipelines: T[], pipelineName: string): T | undefined {
+  const wanted = normalizeText(pipelineName);
+  const exact = pipelines.find((item) => normalizeText(item.name) === wanted);
+  if (exact) return exact;
+  const partial = pipelines.filter((item) => ` ${normalizeText(item.name)} `.includes(` ${wanted} `));
+  return partial.length === 1 ? partial[0] : undefined;
+}
+
+// Etapa de entrada: pelo nome, se informado e existente; senão a primeira etapa do funil por ordem,
+// ignorando "Incoming leads" (type 1) e as etapas fechadas. Assim nenhum lead se perde.
 export function pickEntryStage(statuses: PipelineStatus[], stageName?: string): PipelineStatus | undefined {
   if (stageName?.trim()) {
-    return statuses.find((item) => normalizeText(item.name) === normalizeText(stageName));
+    const named = statuses.find((item) => normalizeText(item.name) === normalizeText(stageName));
+    if (named) return named;
   }
   return statuses
     .filter((item) => item.type !== 1 && !closedStatusIds.has(item.id))
@@ -74,7 +85,7 @@ export class KommoClient {
   async resolvePipeline(pipelineName: string, stageName?: string) {
     const data = await this.request<Collection<Pipeline>>("/leads/pipelines", {}, 0, "consultar funis");
     const pipelines = data?._embedded?.pipelines ?? [];
-    const pipeline = pipelines.find((item) => normalizeText(item.name) === normalizeText(pipelineName));
+    const pipeline = pickPipeline(pipelines, pipelineName);
     if (!pipeline) throw new Error(`Funil da Kommo não encontrado: ${pipelineName}`);
     const stage = pickEntryStage(pipeline._embedded?.statuses ?? [], stageName);
     if (!stage) throw new Error(`Etapa da Kommo não encontrada em ${pipeline.name}: ${stageName || "(primeira etapa)"}`);
